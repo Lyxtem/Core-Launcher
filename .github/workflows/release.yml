@@ -29,6 +29,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = '${{ github.ref_name }}'
-          $flags = @('--title', "Core Launcher $tag", '--generate-notes')
+          $flags = @('--title', "RiftWing $tag", '--generate-notes')
           if ($tag.Contains('-')) { $flags += '--prerelease' }
-          gh release create $tag artifacts/publish/CoreLauncher.exe artifacts/publish/CoreServerHost.exe @flags
+          gh release create $tag artifacts/publish/RiftWing.exe artifacts/publish/CoreServerHost.exe @flags
