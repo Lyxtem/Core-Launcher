@@ -7,8 +7,50 @@ public sealed class LauncherPaths
         Root = root;
     }
 
-    public static LauncherPaths Default { get; } =
-        new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Core-Launcher"));
+    public static LauncherPaths Default { get; } = CreateDefault();
+
+    private static LauncherPaths CreateDefault()
+    {
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var root = Path.Combine(local, "RiftWing");
+        MigrateLegacyFolder(Path.Combine(local, "Core-Launcher"), root);
+        return new LauncherPaths(root);
+    }
+
+    /// <summary>
+    /// One-time copy of the pre-RiftWing data folder (%LOCALAPPDATA%\Core-Launcher) into the RiftWing one, so
+    /// settings, downloads, backend data and logs carry over. Copies, never moves: the old folder stays as a
+    /// rollback. Runs before anything reads settings (both the launcher and the CLI resolve paths through
+    /// <see cref="Default"/> first) and never blocks startup: any failure just leaves a fresh folder.
+    /// </summary>
+    private static void MigrateLegacyFolder(string legacy, string root)
+    {
+        try
+        {
+            if (Directory.Exists(root) || !Directory.Exists(legacy))
+            {
+                return;
+            }
+
+            foreach (var file in Directory.EnumerateFiles(legacy, "*", SearchOption.AllDirectories))
+            {
+                try
+                {
+                    var target = Path.Combine(root, Path.GetRelativePath(legacy, file));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Copy(file, target, overwrite: false);
+                }
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                {
+                    // One locked or unreadable file must not lose the rest of the migration.
+                }
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // Migration is best-effort; startup continues with whatever is in the new folder.
+        }
+    }
 
     public string Root { get; }
 

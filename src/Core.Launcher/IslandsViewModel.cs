@@ -236,7 +236,7 @@ public sealed partial class IslandsViewModel(LauncherHost host, Action<string, s
     {
         var backend = host.PlayerBackend ?? throw new IslandException(host.Settings.Backend.UseRemote
             ? $"{host.BackendDescription} isn't reachable yet."
-            : "Core-Backend isn't running yet. It starts with the launcher; try again in a moment.");
+            : "The backend isn't running yet. It starts with the launcher; try again in a moment.");
         var login = host.Settings.PlayerName.Trim();
         if (login.Length == 0)
         {

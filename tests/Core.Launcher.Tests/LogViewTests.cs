@@ -128,7 +128,7 @@ public sealed class LogViewTests
         var host = new Grid { Width = width, Height = height };
         host.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
-            Source = new Uri("/CoreLauncher;component/Theme.xaml", UriKind.Relative),
+            Source = new Uri("/RiftWing;component/Theme.xaml", UriKind.Relative),
         });
         host.Children.Add(view);
         host.Measure(new Size(width, height));

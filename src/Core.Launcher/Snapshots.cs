@@ -8,7 +8,7 @@ using System.Windows.Threading;
 namespace Core.Launcher;
 
 /// <summary>
-/// Draws each page to a PNG without showing a window (<c>CoreLauncher --snapshot &lt;folder&gt;</c>): the layout, colours and
+/// Draws each page to a PNG without showing a window (<c>RiftWing --snapshot &lt;folder&gt;</c>): the layout, colours and
 /// text of every page, at the default size and at the smallest one, for review and for the docs.
 /// </summary>
 public static class Snapshots

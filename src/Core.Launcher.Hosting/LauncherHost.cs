@@ -338,7 +338,7 @@ public sealed class LauncherHost : IAsyncDisposable
             BackendSource.Folder => new(true, settings.Node, settings.Folder, settings.DataFolder.Length > 0 ? settings.DataFolder : Path.Combine(settings.Folder, "data"), settings.Port),
             _ => BackendPackage.Installed is { } installed && Node.Executable is { } node
                 ? new(true, node, installed.Folder, settings.DataFolder.Length > 0 ? settings.DataFolder : Paths.BackendData, settings.Port)
-                : new(true, "", "", "", settings.Port, "Core-Backend isn't installed yet; Check for updates installs it"),
+                : new(true, "", "", "", settings.Port, "The backend isn't installed yet; Check for updates installs it"),
         };
     }
 
@@ -357,8 +357,8 @@ public sealed class LauncherHost : IAsyncDisposable
                 BackendSource.External => $"Already running on port {backend.Port}",
                 BackendSource.Folder => $"Folder: {backend.Folder}",
                 _ => BackendPackage.Installed is { } installed
-                    ? $"Core-Backend {installed.Id}, Node.js {Node.Version}{(BackendUpdateReady is { } ready ? $" ({ready} installed, restart the backend to use it)" : "")}"
-                    : "Core-Backend not installed yet",
+                    ? $"Backend {installed.Id}, Node.js {Node.Version}{(BackendUpdateReady is { } ready ? $" ({ready} installed, restart the backend to use it)" : "")}"
+                    : "Backend not installed yet",
             };
         }
     }

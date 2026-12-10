@@ -226,7 +226,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private async Task RemoveLocalCertificateAsync()
     {
         var removed = _host.CertificateTrust.RemoveAll();
-        _host.Log.Write($"Removed {removed} Core local root certificate(s) from the current user's trusted roots");
+        _host.Log.Write($"Removed {removed} backend local root certificate(s) from the current user's trusted roots");
         await RefreshCertificateTrustAsync();
     }
 
@@ -248,7 +248,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     public bool HasBuild => SelectedBuild is not null;
 
     public static string UnsupportedBuildsHint =>
-        $"Core supports {KnownBuilds.SupportSummary}; those play and host without this. With this on, other builds get Core's defaults (the Core DLLs and -httpproxy) and can play and host, but they may not work. Builds whose Core options you've set yourself keep them.";
+        $"RiftWing supports {KnownBuilds.SupportSummary}; those play and host without this. With this on, other builds get RiftWing's defaults (the game DLLs and -httpproxy) and can play and host, but they may not work. Builds whose Core options you've set yourself keep them.";
 
     /// <summary>
     /// Turning it on gives every unsupported build that still has every Core option off Core's defaults; turning it off
@@ -273,8 +273,8 @@ public sealed partial class SettingsViewModel : ObservableObject
             OnPropertyChanged();
             var names = string.Join(", ", changed.Select(build => build.Name));
             Message = changed.Count == 0 ? ""
-                : value ? $"Turned on Core's defaults for {names}. Save to keep them."
-                : $"Took Core's defaults back off {names}. Save to keep it.";
+                : value ? $"Turned on RiftWing's defaults for {names}. Save to keep them."
+                : $"Took RiftWing's defaults back off {names}. Save to keep it.";
         }
     }
 
@@ -417,8 +417,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             BuildSupport.Full => $"Added {build.Name}",
             BuildSupport.InProgress => $"Added {build.Name}. {KnownBuilds.InProgressWarning(build.Changelist)}",
-            _ => AllowUnsupportedBuilds ? $"Added {build.Name} with Core's defaults. {KnownBuilds.UnsupportedWarning(build.Name)}"
-                : $"Added {build.Name}. Core doesn't support it yet: its DLLs stay off until you turn them on, or turn on {KnownBuilds.AllowUnsupportedSetting} to try it.",
+            _ => AllowUnsupportedBuilds ? $"Added {build.Name} with RiftWing's defaults. {KnownBuilds.UnsupportedWarning(build.Name)}"
+                : $"Added {build.Name}. RiftWing doesn't support it yet: its DLLs stay off until you turn them on, or turn on {KnownBuilds.AllowUnsupportedSetting} to try it.",
         };
     }
 
@@ -447,7 +447,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private void BrowseBackendFolder()
     {
-        if (PickFolder?.Invoke("Pick the Core-Backend folder") is { } folder)
+        if (PickFolder?.Invoke("Pick the backend folder") is { } folder)
         {
             BackendFolder = folder;
         }
@@ -563,7 +563,7 @@ public sealed partial class BuildEditor : ObservableObject
     {
         BuildSupport.Full => $"{KnownBuilds.NameOf(Settings.Changelist)}: supported",
         BuildSupport.InProgress => $"{KnownBuilds.NameOf(Settings.Changelist)}: {KnownBuilds.InProgressNote}",
-        _ => Settings.Changelist > 0 ? $"CL {Settings.Changelist}: not a build Core supports" : "Unknown version: not a build Core supports",
+        _ => Settings.Changelist > 0 ? $"CL {Settings.Changelist}: not a build RiftWing supports" : "Unknown version: not a build RiftWing supports",
     };
 
     public string ClientArguments

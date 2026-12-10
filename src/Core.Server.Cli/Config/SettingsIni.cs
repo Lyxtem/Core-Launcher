@@ -174,7 +174,7 @@ public class SettingsIni
         ; Custom Core DLLs folder (empty uses cached Core V2 release DLLs)
         DllsFolder=
 
-        ; Custom data folder for logs and downloads (empty uses %LOCALAPPDATA%\Core-Launcher)
+        ; Custom data folder for logs and downloads (empty uses %LOCALAPPDATA%\RiftWing)
         DataFolder=
         """;
 
@@ -241,7 +241,7 @@ public class SettingsIni
         builder.AppendLine($"DllsFolder={Get("Paths", "DllsFolder") ?? ""}");
         builder.AppendLine();
 
-        builder.AppendLine("; Custom data folder for logs and downloads (empty uses %LOCALAPPDATA%\\Core-Launcher)");
+        builder.AppendLine("; Custom data folder for logs and downloads (empty uses %LOCALAPPDATA%\\RiftWing)");
         builder.AppendLine($"DataFolder={Get("Paths", "DataFolder") ?? ""}");
         builder.AppendLine();
 

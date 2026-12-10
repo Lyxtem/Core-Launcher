@@ -156,7 +156,7 @@
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Core DLLs">
+            <TabItem Header="Game DLLs">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="820" HorizontalAlignment="Left">
                         <Border Style="{StaticResource Section}">
@@ -212,7 +212,7 @@
                                 </StackPanel>
                                 <Ellipse Width="10" Height="10" Fill="{Binding BackendBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Text="{Binding BackendSummary, StringFormat=Core-Backend: {0}}" FontSize="14" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding BackendSummary, StringFormat=Backend: {0}}" FontSize="14" FontWeight="SemiBold" />
                                     <TextBlock Text="{Binding BackendDetail}" Style="{StaticResource Subtle}" TextTrimming="CharacterEllipsis" ToolTip="{Binding BackendDetail}" />
                                 </StackPanel>
                             </DockPanel>
@@ -220,7 +220,7 @@
                         <Border Style="{StaticResource Section}">
                             <StackPanel>
                                 <TextBlock Text="PLAY ON" Style="{StaticResource Heading}" />
-                                <RadioButton Content="My own backend (this PC runs Core-Backend and hosts the servers)" IsChecked="{Binding BackendOwn}" GroupName="BackendWhere" FontSize="14" Margin="0,8,0,0" />
+                                <RadioButton Content="My own backend (this PC runs the backend and hosts the servers)" IsChecked="{Binding BackendOwn}" GroupName="BackendWhere" FontSize="14" Margin="0,8,0,0" />
                                 <RadioButton Content="A friend's backend (join a friend)" IsChecked="{Binding BackendRemote}" GroupName="BackendWhere" FontSize="14" Margin="0,10,0,0" />
                                 <StackPanel Margin="28,0,0,0" IsEnabled="{Binding BackendRemote}">
                                     <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
@@ -264,14 +264,14 @@
                             <StackPanel>
                                 <RadioButton Content="Installed and updated by the launcher (recommended)" IsChecked="{Binding BackendManaged}" GroupName="BackendSource" FontSize="14" />
                                 <TextBlock Style="{StaticResource Hint}" Margin="28,4,0,0"
-                                           Text="Core-Backend from its latest release (or its main branch until it has one), with its own Node.js. Accounts are kept across updates." />
+                                           Text="The backend from its latest release (or its main branch until it has one), with its own Node.js. Accounts are kept across updates." />
                                 <TextBlock Text="Repository (owner/name)" Style="{StaticResource Label}" Margin="28,12,0,5" />
                                 <TextBox Text="{Binding Settings.Backend.Repository, UpdateSourceTrigger=PropertyChanged}" Margin="28,0,0,0" IsEnabled="{Binding BackendManaged}" />
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Section}">
                             <StackPanel>
-                                <RadioButton Content="My Core-Backend folder (developers)" IsChecked="{Binding BackendFromFolder}" GroupName="BackendSource" FontSize="14" />
+                                <RadioButton Content="My backend folder (developers)" IsChecked="{Binding BackendFromFolder}" GroupName="BackendSource" FontSize="14" />
                                 <StackPanel Margin="28,0,0,0" IsEnabled="{Binding BackendFromFolder}">
                                     <TextBlock Text="Folder (has src\main.js; run npm install there once)" Style="{StaticResource Label}" Margin="0,12,0,5" />
                                     <DockPanel>
@@ -318,7 +318,7 @@
                                         </StackPanel>
                                     </Button>
                                     <Button Margin="0,0,8,8" Content="Remove" Command="{Binding RemoveLocalCertificateCommand}"
-                                            ToolTip="Takes Core's local certificate out of your trusted roots again" />
+                                            ToolTip="Takes the backend's local certificate out of your trusted roots again" />
                                     <Button Margin="0,0,8,8" Content="Check again" Command="{Binding CheckCertificateTrustCommand}" />
                                 </WrapPanel>
                                 <TextBlock Text="{Binding CertificateTrustMessage}" TextWrapping="Wrap">
@@ -381,12 +381,12 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Image Source="{StaticResource LogoImage}" Width="48" Height="48" />
                                     <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Core Launcher" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" />
+                                        <TextBlock Text="RiftWing" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" />
                                         <TextBlock Text="{Binding Version}" Style="{StaticResource Muted}" />
                                     </StackPanel>
                                 </StackPanel>
                                 <TextBlock Style="{StaticResource Hint}" Margin="0,14,0,0"
-                                           Text="Core is an independent community project. It is not affiliated with, endorsed by, or supported by Epic Games. Licensed under the GNU General Public License v3.0." />
+                                           Text="RiftWing is an independent community project, based on Core. It is not affiliated with, endorsed by, or supported by Epic Games. Licensed under the GNU General Public License v3.0." />
                                 <WrapPanel Margin="0,16,0,0">
                                     <Button Margin="0,0,8,8" Command="{Binding DataContext.CheckForUpdatesCommand, RelativeSource={RelativeSource AncestorType=Window}}">
                                         <StackPanel Orientation="Horizontal">
@@ -417,8 +417,6 @@
                                     </Button>
                                     <Button Margin="0,0,8,8" Content="GitHub"
                                             Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{x:Static local:MainViewModel.GitHubUrl}" />
-                                    <Button Margin="0,0,8,8" Content="Discord"
-                                            Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{x:Static local:MainViewModel.DiscordUrl}" />
                                 </WrapPanel>
                                 <TextBlock Text="{Binding DataFolder, StringFormat=Data folder: {0}}" Style="{StaticResource Hint}" />
                                 <TextBlock Text="{Binding Runtime}" Style="{StaticResource Hint}" />

@@ -29,10 +29,10 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
 
-        _single = new Mutex(true, @"Local\Core-Launcher", out var first);
+        _single = new Mutex(true, @"Local\RiftWing", out var first);
         if (!first && Option("--snapshot") is null)
         {
-            MessageBox.Show("Core Launcher is already running.", "Core Launcher", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("RiftWing is already running.", "RiftWing", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
         }
@@ -117,7 +117,7 @@ public partial class App : Application
         }
     }
 
-    /// <summary><c>--data &lt;folder&gt;</c> keeps settings, downloads and logs in that folder instead of %LOCALAPPDATA%\Core-Launcher.</summary>
+    /// <summary><c>--data &lt;folder&gt;</c> keeps settings, downloads and logs in that folder instead of %LOCALAPPDATA%\RiftWing.</summary>
     private string? Option(string name)
     {
         var index = Array.FindIndex(_args, arg => arg.Equals(name, StringComparison.OrdinalIgnoreCase));
@@ -169,7 +169,7 @@ public partial class App : Application
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         _host?.Log.Write($"Unhandled: {e.Exception}");
-        MessageBox.Show(e.Exception.Message, "Core Launcher", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(e.Exception.Message, "RiftWing", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 

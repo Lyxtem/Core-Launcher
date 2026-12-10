@@ -186,7 +186,7 @@ public sealed partial class SetupViewModel : ObservableObject
     [RelayCommand]
     private void BrowseBackend()
     {
-        if (PickFolder?.Invoke("Pick your Core-Backend folder") is { } folder)
+        if (PickFolder?.Invoke("Pick your backend folder") is { } folder)
         {
             BackendFolder = folder;
         }
@@ -260,7 +260,7 @@ public sealed partial class SetupViewModel : ObservableObject
         }
         else if (UseLocalBackend && !File.Exists(Path.Combine(BackendFolder, "src", "main.js")))
         {
-            Message = "That Core-Backend folder has no src\\main.js";
+            Message = "That backend folder has no src\\main.js";
             return;
         }
 
@@ -319,11 +319,11 @@ public sealed partial class SetupViewModel : ObservableObject
             if (_host.Settings.Dlls.Source == DllSource.Release && _host.Dlls.ReleaseTag is null)
             {
                 Steps.First(step => step.Name == LauncherHost.DllComponent)
-                    .Warn("No Core V2 release yet. Play and the servers start once one is published, or pick a DLL folder in Settings.");
+                    .Warn("No game DLL release yet. Play and the servers start once one is published, or pick a DLL folder in Settings.");
             }
 
             Installed = backendReady;
-            Message = backendReady ? "" : "Core-Backend couldn't be installed. Check your connection and try again, or see Launcher.log.";
+            Message = backendReady ? "" : "The backend couldn't be installed. Check your connection and try again, or see Launcher.log.";
         }
         finally
         {

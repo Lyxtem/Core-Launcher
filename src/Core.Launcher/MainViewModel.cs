@@ -31,9 +31,8 @@ public enum LauncherPage
 
 public sealed partial class MainViewModel : ObservableObject
 {
-    public const string GitHubUrl = "https://github.com/PongooDev/Core-Launcher";
-    public const string IssuesUrl = "https://github.com/PongooDev/Core-Launcher/issues/new/choose";
-    public const string DiscordUrl = "https://discord.gg/auzEaKs7AS";
+    public const string GitHubUrl = "https://github.com/Lyxtem/Core-Launcher";
+    public const string IssuesUrl = "https://github.com/Lyxtem/Core-Launcher/issues/new/choose";
 
     private const int ActivityLines = 6;
     private const int MaxToasts = 4;
@@ -213,7 +212,7 @@ public sealed partial class MainViewModel : ObservableObject
     public partial bool PasswordRequired { get; set; }
 
     [ObservableProperty]
-    public partial string PasswordHint { get; set; } = "Optional (defaults to Core)";
+    public partial string PasswordHint { get; set; } = "Optional (uses a default password)";
 
     [ObservableProperty]
     public partial string? RegisterUrl { get; set; }
@@ -558,9 +557,9 @@ public sealed partial class MainViewModel : ObservableObject
         BackendRunning = backend.Running;
         RegisterUrl = _host.RegisterUrl;
         CanOpenAdminPanel = backend.AdminPanelUrl is not null;
-        AdminPanelHint = backend.AdminPanelUrl is { } url ? $"Open Core-Backend's admin panel ({url})"
+        AdminPanelHint = backend.AdminPanelUrl is { } url ? $"Open the backend admin panel ({url})"
             : _host.Settings.Backend.UseRemote ? "A friend's admin panel only opens on their PC"
-            : "The admin panel opens once Core-Backend is running";
+            : "The admin panel opens once the backend is running";
         var remote = _host.Settings.Backend.UseRemote;
         (BackendSummary, BackendBrush) = (remote, backend.State) switch
         {
@@ -576,9 +575,9 @@ public sealed partial class MainViewModel : ObservableObject
         // Both lines name the backend's version and commit, from the same /core/api/status (BackendHost reads the local
         // one once each time it is ready).
         BackendDetail = remote
-            ? backend.RemoteStatus?.Version is { } version ? $"{_host.BackendDescription} · Core-Backend {version}{CommitSuffix(backend.RemoteStatus.Commit)}" : _host.BackendDescription
+            ? backend.RemoteStatus?.Version is { } version ? $"{_host.BackendDescription} · Backend {version}{CommitSuffix(backend.RemoteStatus.Commit)}" : _host.BackendDescription
             : backend.State == BackendState.Ready
-            ? $"Port {backend.Port} · {(backend.LocalStatus?.Version is { } local ? $"Core-Backend {local}{CommitSuffix(backend.LocalStatus.Commit)}" : _host.BackendDescription)}"
+            ? $"Port {backend.Port} · {(backend.LocalStatus?.Version is { } local ? $"Backend {local}{CommitSuffix(backend.LocalStatus.Commit)}" : _host.BackendDescription)}"
             : _host.BackendDescription;
         BackendTileDetail = remote
             ? backend.State == BackendState.Ready ? "Connected" : BackendSummary
@@ -590,12 +589,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (backend.State == BackendState.Ready)
             {
-                Toast(remote ? $"Connected to {_host.BackendDescription}" : "Core-Backend is running", "GoodBrush");
+                Toast(remote ? $"Connected to {_host.BackendDescription}" : "Backend is running", "GoodBrush");
                 _ = UpdateAuthRequirementsAsync();
             }
             else if (backend.State is BackendState.Failed or BackendState.Unreachable)
             {
-                Toast($"Core-Backend: {backend.Error}", "BadBrush");
+                Toast($"Backend: {backend.Error}", "BadBrush");
             }
         }
 
@@ -627,14 +626,14 @@ public sealed partial class MainViewModel : ObservableObject
         if (!Busy)
         {
             UpdateText = update is null ? ""
-                : _host.Updater.Executable is null ? $"Core Launcher {update.Tag} is available on GitHub."
-                : $"Core Launcher {update.Tag} is available.";
+                : _host.Updater.Executable is null ? $"RiftWing {update.Tag} is available on GitHub."
+                : $"RiftWing {update.Tag} is available.";
         }
 
         if (update is not null && _announcedUpdate != update.Tag)
         {
             _announcedUpdate = update.Tag;
-            Toast($"Core Launcher {update.Tag} is available", "AccentBrush");
+            Toast($"RiftWing {update.Tag} is available", "AccentBrush");
         }
     }
 
@@ -729,12 +728,12 @@ public sealed partial class MainViewModel : ObservableObject
             (text, brush) = (error, "BadBrush");
             if (error.Contains("already in use", StringComparison.Ordinal))
             {
-                text = $"Another program is using port {_host.Backend.Target.Port}, maybe a Core-Backend you started yourself";
+                text = $"Another program is using port {_host.Backend.Target.Port}, maybe a backend you started yourself";
                 (actionText, action) = ("Use the running backend", UseRunningBackend);
             }
             else if (error.Contains("isn't installed", StringComparison.Ordinal))
             {
-                (actionText, action) = ("Install Core-Backend", () => _host.CheckForUpdates(startBackend: true));
+                (actionText, action) = ("Install backend", () => _host.CheckForUpdates(startBackend: true));
             }
             else
             {
@@ -743,7 +742,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         else if (backend.State == BackendState.Unreachable)
         {
-            (text, brush) = (backend.Error ?? "Core-Backend isn't reachable", "BadBrush");
+            (text, brush) = (backend.Error ?? "Backend isn't reachable", "BadBrush");
             (actionText, action) = ("Let the launcher run it", UseManagedBackend);
         }
         else if (_host.CheckingForUpdates)
@@ -752,11 +751,11 @@ public sealed partial class MainViewModel : ObservableObject
         }
         else if (backend.State != BackendState.Ready)
         {
-            (text, brush) = ("Starting Core-Backend…", "BusyBrush");
+            (text, brush) = ("Starting backend…", "BusyBrush");
         }
         else if (settings.Dlls.Source == DllSource.Release && _host.Dlls.ReleaseTag is null)
         {
-            (text, brush) = ("Waiting for the Core DLLs: no release found yet", "BusyBrush");
+            (text, brush) = ("Waiting for the game DLLs: no release found yet", "BusyBrush");
             (actionText, action) = ("Check again", () => _host.CheckForUpdates());
         }
         else if (PlayerName.Trim().Length == 0)
@@ -780,7 +779,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         else if (_host.LocalHttps?.State == LocalTrustState.NoHttps)
         {
-            (text, brush) = ("Ready to play · buying V-Bucks in this build needs a Core-Backend with https", "GoodBrush");
+            (text, brush) = ("Ready to play · buying V-Bucks in this build needs a backend with https", "GoodBrush");
             (actionText, action) = ("Restart the backend", () => _ = _host.RestartBackendAsync());
         }
         else
@@ -978,7 +977,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(user))
         {
             PasswordRequired = false;
-            PasswordHint = "Optional (defaults to Core)";
+            PasswordHint = "Optional (uses a default password)";
             return;
         }
 
@@ -988,12 +987,12 @@ public sealed partial class MainViewModel : ObservableObject
             if (reqs is null)
             {
                 PasswordRequired = false;
-                PasswordHint = "Optional (defaults to Core)";
+                PasswordHint = "Optional (uses a default password)";
                 return;
             }
 
             PasswordRequired = reqs.PasswordRequired;
-            PasswordHint = reqs.PasswordRequired ? "Required" : "Optional (defaults to Core)";
+            PasswordHint = reqs.PasswordRequired ? "Required" : "Optional (uses a default password)";
         }
         catch
         {
@@ -1091,8 +1090,8 @@ public sealed partial class MainViewModel : ObservableObject
         HomeTile[] tiles =
         [
             new("SERVERS", ServersSummary, ServersDetail, ServersDetail, ServersBrush, NavigateCommand, LauncherPage.Servers),
-            new("CORE-BACKEND", BackendSummary, BackendTileDetail, BackendDetail, BackendBrush, OpenSettingsTabCommand, "2"),
-            new("CORE DLLS", DllSummary, DllTileDetail, DllDetail, DllBrush, OpenSettingsTabCommand, "1"),
+            new("BACKEND", BackendSummary, BackendTileDetail, BackendDetail, BackendBrush, OpenSettingsTabCommand, "2"),
+            new("GAME DLLS", DllSummary, DllTileDetail, DllDetail, DllBrush, OpenSettingsTabCommand, "1"),
             new("PLAYERS", PlayersSummary, PlayersDetail, PlayersDetail, PlayersBrush, NavigateCommand, LauncherPage.Servers),
         ];
 
@@ -1246,7 +1245,7 @@ public sealed partial class MainViewModel : ObservableObject
     internal static string Diagnostics(string version, string runtime, string dataFolder, string build, string backend, string servers, string logsFolder) =>
         string.Join(Environment.NewLine, new[]
         {
-            $"Core Launcher {version}",
+            $"RiftWing {version}",
             $"OS: {runtime}",
             $"Data folder: {dataFolder}",
             $"Build: {build}",
@@ -1464,7 +1463,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         if (_host.GamesRunning &&
-            MessageBox.Show(Application.Current.MainWindow, "Updating restarts the launcher, which stops the game and the servers. Update now?", "Core Launcher",
+            MessageBox.Show(Application.Current.MainWindow, "Updating restarts the launcher, which stops the game and the servers. Update now?", "RiftWing",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
         {
             return;

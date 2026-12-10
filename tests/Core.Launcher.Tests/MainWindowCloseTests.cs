@@ -38,7 +38,7 @@ public sealed class MainWindowCloseTests
                 {
                     app.Resources.MergedDictionaries.Add(new ResourceDictionary
                     {
-                        Source = new Uri("/CoreLauncher;component/Theme.xaml", UriKind.Relative),
+                        Source = new Uri("/RiftWing;component/Theme.xaml", UriKind.Relative),
                     });
                 }
 

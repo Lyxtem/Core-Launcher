@@ -80,7 +80,7 @@ public sealed class ComponentsTests
     {
         var github = Github(new Routes
         {
-            ["https://api.github.com/repos/PongooDev/Core-Launcher/releases/latest"] = Json(Release("v0.2.0", ("CoreLauncher.exe", "exe"))),
+            ["https://api.github.com/repos/Lyxtem/Core-Launcher/releases/latest"] = Json(Release("v0.2.0", ("RiftWing.exe", "exe"))),
         });
 
         Assert.Equal("v0.2.0", (await new LauncherUpdater(github, new Version(0, 1, 0), null, _ => { }).CheckAsync(TestContext.Current.CancellationToken))?.Tag);
@@ -88,7 +88,7 @@ public sealed class ComponentsTests
 
         var withoutExe = Github(new Routes
         {
-            ["https://api.github.com/repos/PongooDev/Core-Launcher/releases/latest"] = Json(Release("v0.3.0", ("Source.zip", "zip"))),
+            ["https://api.github.com/repos/Lyxtem/Core-Launcher/releases/latest"] = Json(Release("v0.3.0", ("Source.zip", "zip"))),
         });
         Assert.Null(await new LauncherUpdater(withoutExe, new Version(0, 1, 0), null, _ => { }).CheckAsync(TestContext.Current.CancellationToken));
     }
@@ -97,12 +97,12 @@ public sealed class ComponentsTests
     public async Task InstallsTheNewExeInPlaceOfTheRunningOne()
     {
         using var folder = new TempFolder();
-        var executable = folder.Combine("CoreLauncher.exe");
+        var executable = folder.Combine("RiftWing.exe");
         File.WriteAllText(executable, "old");
         var github = Github(new Routes
         {
-            ["https://api.github.com/repos/PongooDev/Core-Launcher/releases/latest"] = Json(Release("v0.2.0", ("CoreLauncher.exe", "new"))),
-            ["https://example.test/CoreLauncher.exe"] = Text("new"),
+            ["https://api.github.com/repos/Lyxtem/Core-Launcher/releases/latest"] = Json(Release("v0.2.0", ("RiftWing.exe", "new"))),
+            ["https://example.test/RiftWing.exe"] = Text("new"),
         });
         var updater = new LauncherUpdater(github, new Version(0, 1, 0), executable, _ => { });
 
@@ -123,7 +123,7 @@ public sealed class ComponentsTests
         File.WriteAllText(executable, "old");
         var routes = new Routes
         {
-            ["https://api.github.com/repos/PongooDev/Core-Launcher/releases/latest"] = Json(Release("v1.0.30", ("CoreLauncher.exe", "gui"), ("CoreServerHost.exe", "cli-new"))),
+            ["https://api.github.com/repos/Lyxtem/Core-Launcher/releases/latest"] = Json(Release("v1.0.30", ("RiftWing.exe", "gui"), ("CoreServerHost.exe", "cli-new"))),
             ["https://example.test/CoreServerHost.exe"] = Text("cli-new"),
         };
         var updater = new LauncherUpdater(Github(routes), new Version(1, 0, 22), executable, _ => { }, SelfUpdate.AssetName);
@@ -141,7 +141,7 @@ public sealed class ComponentsTests
 
         var withoutCli = Github(new Routes
         {
-            ["https://api.github.com/repos/PongooDev/Core-Launcher/releases/latest"] = Json(Release("v1.0.30", ("CoreLauncher.exe", "gui"))),
+            ["https://api.github.com/repos/Lyxtem/Core-Launcher/releases/latest"] = Json(Release("v1.0.30", ("RiftWing.exe", "gui"))),
         });
         Assert.Null(await new LauncherUpdater(withoutCli, new Version(1, 0, 22), executable, _ => { }, SelfUpdate.AssetName).CheckAsync(TestContext.Current.CancellationToken));
     }

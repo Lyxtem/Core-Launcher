@@ -26,7 +26,7 @@ public sealed class GitHubClient
     public static HttpClient CreateHttpClient()
     {
         var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-        http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Core-Launcher", typeof(GitHubClient).Assembly.GetName().Version?.ToString(3) ?? "0"));
+        http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("RiftWing", typeof(GitHubClient).Assembly.GetName().Version?.ToString(3) ?? "0"));
         return http;
     }
 

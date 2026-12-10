@@ -34,13 +34,6 @@
                         </StackPanel>
                     </Border>
                     <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                            Command="{Binding OpenLinkCommand}" CommandParameter="{x:Static local:MainViewModel.DiscordUrl}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE8BD;" Style="{StaticResource Icon}" FontSize="13" Width="22" />
-                            <TextBlock Text="Discord" Margin="8,0,0,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
-                        </StackPanel>
-                    </Button>
-                    <Button Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Command="{Binding OpenLinkCommand}" CommandParameter="{x:Static local:MainViewModel.GitHubUrl}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE943;" Style="{StaticResource Icon}" FontSize="13" Width="22" />

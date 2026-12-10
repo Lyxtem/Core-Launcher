@@ -453,7 +453,7 @@ public static class Program
         ConsoleEx.WriteLine(Output.Indent + "  --ready-timeout <sec>   Seconds before restarting hung server (default: 180)");
         ConsoleEx.WriteLine(Output.Indent + "  --allow-unsupported     Allow unverified Fortnite builds");
         ConsoleEx.WriteLine(Output.Indent + "  --dlls <path>           Custom Core DLLs folder");
-        ConsoleEx.WriteLine(Output.Indent + "  --data <path>           Custom data/logs folder (%LOCALAPPDATA%\\Core-Launcher)");
+        ConsoleEx.WriteLine(Output.Indent + "  --data <path>           Custom data/logs folder (%LOCALAPPDATA%\\RiftWing)");
         ConsoleEx.WriteLine(Output.Indent + "  -h, --help              Show help information");
         ConsoleEx.WriteLine(Output.Indent + "  -v, --version           Show version information");
         ConsoleEx.WriteLine();

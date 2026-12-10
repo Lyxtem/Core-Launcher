@@ -47,10 +47,10 @@
                                 <TextBlock Text="Your player name" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
                             </StackPanel>
                             <TextBox Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}" Margin="38,12,0,0" FontSize="14" />
-                            <TextBlock Text="The name other players see. Core-Backend creates the account the first time you play." Style="{StaticResource Subtle}" Margin="38,6,0,0" TextWrapping="Wrap" />
+                            <TextBlock Text="The name other players see. The backend creates the account the first time you play." Style="{StaticResource Subtle}" Margin="38,6,0,0" TextWrapping="Wrap" />
                             <StackPanel Orientation="Horizontal" Margin="38,12,0,0">
                                 <TextBlock Text="Password" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0" />
-                                <TextBlock Text="(optional, defaults to Core)" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                                <TextBlock Text="(optional, a default is used)" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
                             </StackPanel>
                             <PasswordBox x:Name="SetupPassword" Margin="38,6,0,0" FontSize="14" PasswordChanged="OnPasswordChanged" />
                             <Button Style="{StaticResource GhostButton}" Command="{Binding RegisterCommand}" Margin="38,6,0,0" HorizontalAlignment="Left">
@@ -83,7 +83,7 @@
                                 </Border>
                                 <TextBlock Text="Whose backend" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
                             </StackPanel>
-                            <RadioButton Content="Run my own backend (this PC runs Core-Backend)" IsChecked="{Binding UseOwnBackend}" GroupName="SetupBackend" FontSize="14" Margin="38,12,0,0" />
+                            <RadioButton Content="Run my own backend (this PC runs the backend)" IsChecked="{Binding UseOwnBackend}" GroupName="SetupBackend" FontSize="14" Margin="38,12,0,0" />
                             <RadioButton Content="Connect to a friend's backend (skip running my own)" IsChecked="{Binding UseFriendBackend}" GroupName="SetupBackend" FontSize="14" Margin="38,10,0,0" />
                             <StackPanel Margin="66,10,0,0" Visibility="{Binding UseFriendBackend, Converter={StaticResource Visible}}">
                                 <TextBlock Text="Your friend turns on remote access in their admin panel (Friends) and gives you its address. You need the same Fortnite build as them. You can change this later in Settings → Backend." Style="{StaticResource Subtle}" TextWrapping="Wrap" />
@@ -104,12 +104,12 @@
                             <TextBlock Text="Advanced (for developers)" Style="{StaticResource Muted}" />
                         </Expander.Header>
                         <StackPanel Margin="20,12,0,0">
-                            <CheckBox Content="Use my own Core-Backend folder" IsChecked="{Binding UseLocalBackend}" IsEnabled="{Binding UseOwnBackend}" />
+                            <CheckBox Content="Use my own backend folder" IsChecked="{Binding UseLocalBackend}" IsEnabled="{Binding UseOwnBackend}" />
                             <DockPanel Margin="28,8,0,0" IsEnabled="{Binding UseLocalBackend}">
                                 <Button Content="Browse…" DockPanel.Dock="Right" Margin="6,0,0,0" Command="{Binding BrowseBackendCommand}" />
                                 <TextBox Text="{Binding BackendFolder, UpdateSourceTrigger=PropertyChanged}" />
                             </DockPanel>
-                            <CheckBox Content="Use my own Core DLL folder" IsChecked="{Binding UseLocalDlls}" Margin="0,14,0,0" />
+                            <CheckBox Content="Use my own game DLL folder" IsChecked="{Binding UseLocalDlls}" Margin="0,14,0,0" />
                             <DockPanel Margin="28,8,0,0" IsEnabled="{Binding UseLocalDlls}">
                                 <Button Content="Browse…" DockPanel.Dock="Right" Margin="6,0,0,0" Command="{Binding BrowseDllsCommand}" />
                                 <TextBox Text="{Binding DllFolder, UpdateSourceTrigger=PropertyChanged}" />

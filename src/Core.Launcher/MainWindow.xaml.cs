@@ -90,7 +90,7 @@ public partial class MainWindow : Window
         return Task.CompletedTask;
     }
 
-    private const string IslandFilter = "Core island files (*.coreisland)|*.coreisland|All files (*.*)|*.*";
+    private const string IslandFilter = "Island files (*.coreisland)|*.coreisland|All files (*.*)|*.*";
 
     private string? PickIslandSaveFile(string suggested)
     {
@@ -140,7 +140,7 @@ public partial class MainWindow : Window
         }
 
         if (!_asked && _model.Host.GamesRunning &&
-            MessageBox.Show(this, "Closing the launcher stops the game, the servers and the backend. Close anyway?", "Core Launcher",
+            MessageBox.Show(this, "Closing the launcher stops the game, the servers and the backend. Close anyway?", "RiftWing",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
         {
             return;
@@ -150,7 +150,7 @@ public partial class MainWindow : Window
         var (width, height, maximized) = WindowCloseState(WindowState, RestoreBounds, ActualWidth, ActualHeight, _maximized);
         _model.Host.SaveWindowSize(width, height, maximized);
         IsEnabled = false;
-        Title = "Core Launcher (stopping…)";
+        Title = "RiftWing (stopping…)";
         try
         {
             await _model.Host.DisposeAsync();

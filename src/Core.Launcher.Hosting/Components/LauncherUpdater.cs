@@ -3,19 +3,19 @@ using System.Reflection;
 namespace Core.Launcher.Hosting.Components;
 
 /// <summary>
-/// Updates CoreLauncher.exe from the launcher's own latest release: the new exe is downloaded beside the running one and
+/// Updates RiftWing.exe from the launcher's own latest release: the new exe is downloaded beside the running one and
 /// checked, the running one is renamed to .old (Windows allows renaming a running exe), the new one takes its name, and
 /// the launcher restarts. The .old file is removed on the next start.
 /// </summary>
 public sealed class LauncherUpdater
 {
-    public const string Repository = "PongooDev/Core-Launcher";
-    public const string AssetName = "CoreLauncher.exe";
+    public const string Repository = "Lyxtem/Core-Launcher";
+    public const string AssetName = "RiftWing.exe";
 
     private readonly GitHubClient _github;
     private readonly Action<string> _log;
 
-    /// <param name="assetName">The release asset that replaces the running exe: CoreLauncher.exe for the launcher, CoreServerHost.exe for the CLI server hoster.</param>
+    /// <param name="assetName">The release asset that replaces the running exe: RiftWing.exe for the launcher, CoreServerHost.exe for the CLI server hoster.</param>
     public LauncherUpdater(GitHubClient github, Version current, string? executable, Action<string> log, string assetName = AssetName)
     {
         _github = github;
@@ -29,7 +29,7 @@ public sealed class LauncherUpdater
 
     public Version Current { get; }
 
-    /// <summary>The running CoreLauncher.exe, or null when this isn't a published single-file build (then it never updates itself).</summary>
+    /// <summary>The running RiftWing.exe, or null when this isn't a published single-file build (then it never updates itself).</summary>
     public string? Executable { get; }
 
     public Release? Available { get; private set; }
@@ -45,7 +45,7 @@ public sealed class LauncherUpdater
         Available = release is not null && ParseVersion(release.Tag) is { } version && version > Current && release.Asset(Asset) is not null ? release : null;
         if (Available is not null)
         {
-            _log($"Core Launcher {Available.Tag} is available (running {Current.ToString(3)})");
+            _log($"RiftWing {Available.Tag} is available (running {Current.ToString(3)})");
         }
 
         return Available;
@@ -54,12 +54,12 @@ public sealed class LauncherUpdater
     /// <summary>Puts the new exe in place of the running one. The caller restarts the launcher afterwards.</summary>
     public async Task InstallAsync(Release release, IProgress<string>? progress, CancellationToken cancellation)
     {
-        var executable = Executable ?? throw new InvalidOperationException("Only a published CoreLauncher.exe can update itself");
+        var executable = Executable ?? throw new InvalidOperationException("Only a published RiftWing.exe can update itself");
         var asset = release.Asset(Asset) ?? throw new InvalidOperationException($"Release {release.Tag} has no {Asset}");
         var downloaded = executable + ".new";
         await _github.DownloadAssetAsync(asset, downloaded, progress, cancellation);
         Swap(executable, downloaded);
-        _log($"Core Launcher {release.Tag} installed; restarting");
+        _log($"RiftWing {release.Tag} installed; restarting");
     }
 
     public static void Swap(string executable, string downloaded)
