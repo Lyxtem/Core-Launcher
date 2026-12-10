@@ -12,6 +12,6 @@
     <DebugType>embedded</DebugType>
     <Version>0.1.0</Version>
     <Authors>PongooDev</Authors>
-    <Product>Core Launcher</Product>
+    <Product>RiftWing</Product>
   </PropertyGroup>
 </Project>

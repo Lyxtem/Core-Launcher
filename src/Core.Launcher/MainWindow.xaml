@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Core.Launcher"
-        Title="Core Launcher" Width="1180" Height="820" MinWidth="960" MinHeight="640"
+        Title="RiftWing" Width="1180" Height="820" MinWidth="960" MinHeight="640"
         Style="{StaticResource WindowStyle}" WindowStartupLocation="CenterScreen" Icon="Assets/Core.ico">
     <Window.Resources>
         <local:PageConverter x:Key="Page" />
@@ -20,7 +20,7 @@
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,0,0,30">
                     <Image Source="{StaticResource LogoImage}" Width="32" Height="32" />
                     <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="CORE" FontFamily="{StaticResource DisplayFont}" FontSize="19" FontWeight="Bold" />
+                        <TextBlock Text="RIFTWING" FontFamily="{StaticResource DisplayFont}" FontSize="19" FontWeight="Bold" />
                         <TextBlock Text="Launcher" Style="{StaticResource Subtle}" Margin="0,-3,0,0" />
                     </StackPanel>
                 </StackPanel>
@@ -61,9 +61,11 @@
                                  IsChecked="{Binding CurrentPage, Converter={StaticResource Page}, ConverterParameter=Logs}" />
                     <RadioButton Style="{StaticResource NavItem}" Tag="&#xE713;" Content="Settings"
                                  IsChecked="{Binding CurrentPage, Converter={StaticResource Page}, ConverterParameter=Settings}" />
-                    <Border Height="1" Background="{StaticResource BorderBrush}" Margin="10,10,10,10" />
+                    <!-- Admin panel entry hidden from players (RiftWing): command and backend admin code untouched. -->
+                    <Border Height="1" Background="{StaticResource BorderBrush}" Margin="10,10,10,10" Visibility="Collapsed" />
                     <Button Style="{StaticResource NavLink}" Tag="&#xE7EF;" Content="Admin panel" Command="{Binding OpenAdminPanelCommand}"
-                            IsEnabled="{Binding CanOpenAdminPanel}" ToolTip="{Binding AdminPanelHint}" ToolTipService.ShowOnDisabled="True" />
+                            IsEnabled="{Binding CanOpenAdminPanel}" ToolTip="{Binding AdminPanelHint}" ToolTipService.ShowOnDisabled="True"
+                            Visibility="Collapsed" />
                 </StackPanel>
             </DockPanel>
         </Border>

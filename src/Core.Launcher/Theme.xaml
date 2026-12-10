@@ -38,38 +38,8 @@
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
 
-    <!-- The Core mark: an open ring around a core. -->
-    <DrawingImage x:Key="LogoImage">
-        <DrawingImage.Drawing>
-            <DrawingGroup>
-                <GeometryDrawing Brush="Transparent" Geometry="M 0,0 H 256 V 256 H 0 Z" />
-                <GeometryDrawing Geometry="M 195.9,60.1 A 96,96 0 1 0 195.9,195.9">
-                    <GeometryDrawing.Pen>
-                        <Pen Thickness="30" StartLineCap="Round" EndLineCap="Round">
-                            <Pen.Brush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#7DB0FF" Offset="0" />
-                                    <GradientStop Color="#4C8DFF" Offset="0.55" />
-                                    <GradientStop Color="#2F63D6" Offset="1" />
-                                </LinearGradientBrush>
-                            </Pen.Brush>
-                        </Pen>
-                    </GeometryDrawing.Pen>
-                </GeometryDrawing>
-                <GeometryDrawing>
-                    <GeometryDrawing.Brush>
-                        <RadialGradientBrush GradientOrigin="0.35,0.35">
-                            <GradientStop Color="#A9CBFF" Offset="0" />
-                            <GradientStop Color="#4C8DFF" Offset="1" />
-                        </RadialGradientBrush>
-                    </GeometryDrawing.Brush>
-                    <GeometryDrawing.Geometry>
-                        <EllipseGeometry Center="128,128" RadiusX="34" RadiusY="34" />
-                    </GeometryDrawing.Geometry>
-                </GeometryDrawing>
-            </DrawingGroup>
-        </DrawingImage.Drawing>
-    </DrawingImage>
+    <!-- The RiftWing mark: the rift butterfly. -->
+    <BitmapImage x:Key="LogoImage" UriSource="pack://application:,,,/Assets/RiftWingMark.png" />
 
     <Style x:Key="WindowStyle" TargetType="{x:Type Window}">
         <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
