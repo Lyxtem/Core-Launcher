@@ -7,7 +7,7 @@ using Core.Launcher.Hosting.Settings;
 
 namespace Core.Launcher.Hosting.Processes;
 
-public sealed record GameStart(string Label, BuildSettings Build, IReadOnlyList<DllRole> Dlls, string Arguments, bool Minimized, LogChannel Output, bool Decrypt = false);
+public sealed record GameStart(string Label, BuildSettings Build, IReadOnlyList<DllRole> Dlls, string Arguments, bool Minimized, LogChannel Output, bool Decrypt = false, bool PerformanceMode = false);
 
 /// <summary>Starts the build's exe with its Core DLLs and follows the DLLs' logs.</summary>
 public sealed class GameLauncher
@@ -42,6 +42,13 @@ public sealed class GameLauncher
         // stub at the entry point otherwise. Opt-in (Settings.DecryptPackedBuilds); when off, the build's packed
         // original is put back. Never fails the launch (see BuildDecryptor).
         _decryptor.Decrypt(executable, start.Build.Name, start.Decrypt);
+
+        // RiftWing's performance mode (Settings.PerformanceMode): the low graphics profile goes in before the
+        // client reads its settings. Servers render nothing, so they never get it.
+        if (start.PerformanceMode && !start.Dlls.Contains(DllRole.Server))
+        {
+            PerformanceProfile.Apply(_log);
+        }
 
         if (start.Dlls.Contains(DllRole.Server))
         {

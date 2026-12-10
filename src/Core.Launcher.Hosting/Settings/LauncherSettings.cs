@@ -45,6 +45,13 @@ public sealed class LauncherSettings
     public bool ShowEacSplash { get; set; }
 
     /// <summary>
+    /// RiftWing's performance mode for integrated graphics: before the client starts, a low-cost graphics
+    /// profile is merged into the game's GameUserSettings.ini (<see cref="Processes.PerformanceProfile"/>).
+    /// Off by default; the player's other settings are kept and the original file is backed up once.
+    /// </summary>
+    public bool PerformanceMode { get; set; }
+
+    /// <summary>
     /// Decrypts Arxan-packed builds (1.9.1 and up) before launch so Core can hook them, backing the exe up to
     /// <c>&lt;exe&gt;.ORIGINAL.bak</c> first (<see cref="Core.Launcher.Hosting.Builds.BuildDecryptor"/>). Off by default:
     /// it is new and only proven on some builds. A build is decrypted once and later launches use it as it is, so the

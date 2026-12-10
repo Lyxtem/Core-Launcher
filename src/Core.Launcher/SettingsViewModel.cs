@@ -291,6 +291,19 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    public bool PerformanceMode
+    {
+        get => Settings.PerformanceMode;
+        set
+        {
+            Settings.PerformanceMode = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public static string PerformanceModeHint =>
+        "For laptops and PCs with integrated graphics: before the game starts, RiftWing sets a low graphics profile (everything low, shadows and effects off, 3D resolution at 65%) so Chapter 1 builds run smoothly. Your resolution, keybinds and other settings are kept, and your original settings file is backed up once.";
+
     /// <summary>Settings → Builds, Discord (CoreV2 #467).</summary>
     public bool DiscordRichPresence
     {
