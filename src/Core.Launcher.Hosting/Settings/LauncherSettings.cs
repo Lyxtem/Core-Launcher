@@ -128,9 +128,9 @@ public sealed class DllSettings
     public DllSource Source { get; set; } = DllSource.Release;
 
     /// <summary>GitHub repository whose latest release holds the DLLs, as owner/name.</summary>
-    public string Repository { get; set; } = "PongooDev/CoreV2";
+    public string Repository { get; set; } = "Lyxtem/RiftWing-Server";
 
-    /// <summary>Folder holding locally built DLLs, e.g. CoreV2's x64\Release.</summary>
+    /// <summary>Folder holding locally built DLLs, e.g. RiftWing-Server's x64\Release.</summary>
     public string LocalFolder { get; set; } = "";
 }
 

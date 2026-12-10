@@ -76,9 +76,9 @@ public sealed class DllStoreTests
 
         await store.RefreshAsync(null, TestContext.Current.CancellationToken);
 
-        Assert.Contains("PongooDev/CoreV2 has no release yet", log);
+        Assert.Contains("Lyxtem/RiftWing-Server has no release yet", log);
         Assert.Null(store.ReleaseTag);
-        Assert.Contains("No PongooDev/CoreV2 release is downloaded", Assert.Throws<DllException>(() => store.Resolve(DllRole.Server)).Message);
+        Assert.Contains("No Lyxtem/RiftWing-Server release is downloaded", Assert.Throws<DllException>(() => store.Resolve(DllRole.Server)).Message);
     }
 
     [Fact]

@@ -19,8 +19,10 @@ public sealed class SettingsStore
     /// CoreDefaultsAdded). Builds still named what an earlier launcher made up ("Cert CL-3532353",
     /// "Fortnite Cert CL-3541083") take the known build's name (<see cref="KnownBuilds.CurrentName"/>); names set by
     /// hand stay.
+    /// 4: the game DLLs come from Lyxtem/RiftWing-Server, RiftWing's fork of CoreV2. A saved DLL repository still set
+    /// to the old default (PongooDev/CoreV2) follows; one set by hand stays.
     /// </summary>
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 4;
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -92,6 +94,12 @@ public sealed class SettingsStore
         if (from < 3 && settings.Builds is { } builds)
         {
             RenameGeneratedNames(settings, builds);
+        }
+
+        if (from < 4 && settings.Dlls is { } dlls
+            && string.Equals(dlls.Repository?.Trim(), "PongooDev/CoreV2", StringComparison.OrdinalIgnoreCase))
+        {
+            dlls.Repository = "Lyxtem/RiftWing-Server";
         }
     }
 

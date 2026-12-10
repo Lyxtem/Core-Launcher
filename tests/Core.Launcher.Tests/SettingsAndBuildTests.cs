@@ -30,7 +30,7 @@ public sealed class SettingsAndBuildTests
         Assert.Equal(2, settings.Servers.Instances);
         Assert.Equal(180, settings.Servers.ReadyTimeoutSeconds);
         Assert.Equal(DllSource.Release, settings.Dlls.Source);
-        Assert.Equal("PongooDev/CoreV2", settings.Dlls.Repository);
+        Assert.Equal("Lyxtem/RiftWing-Server", settings.Dlls.Repository);
         Assert.True(settings.Servers.Enabled);
     }
 
@@ -397,5 +397,36 @@ public sealed class SettingsAndBuildTests
         Assert.False(changedSince.CoreDefaultsAdded);
         Assert.Equal(byHandBefore, Json(byHand));
         Assert.True(KnownBuilds.CanPlay(byHand));
+    }
+
+    [Fact]
+    public void TheOldDefaultDllRepositoryMovesToRiftWingServerOnce()
+    {
+        using var folder = new TempFolder();
+        var path = folder.Combine("settings.json");
+        File.WriteAllText(path, """{"Version": 3, "Dlls": {"Source": "Release", "Repository": "PongooDev/CoreV2"}}""");
+        var store = new SettingsStore(path);
+
+        var migrated = store.Load();
+        Assert.Equal(SettingsStore.CurrentVersion, migrated.Version);
+        Assert.Equal("Lyxtem/RiftWing-Server", migrated.Dlls.Repository);
+        Assert.Contains("Lyxtem/RiftWing-Server", File.ReadAllText(path));
+
+        // Set by hand afterwards, it stays: the migration ran once.
+        migrated.Dlls.Repository = "PongooDev/CoreV2";
+        store.Save(migrated);
+        Assert.Equal("PongooDev/CoreV2", store.Load().Dlls.Repository);
+    }
+
+    [Fact]
+    public void ADllRepositorySetByHandSurvivesTheMigration()
+    {
+        using var folder = new TempFolder();
+        var path = folder.Combine("settings.json");
+        File.WriteAllText(path, """{"Version": 3, "Dlls": {"Source": "Release", "Repository": "someone/TheirFork"}}""");
+
+        var migrated = new SettingsStore(path).Load();
+        Assert.Equal(SettingsStore.CurrentVersion, migrated.Version);
+        Assert.Equal("someone/TheirFork", migrated.Dlls.Repository);
     }
 }
