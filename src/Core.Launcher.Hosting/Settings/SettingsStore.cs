@@ -21,8 +21,11 @@ public sealed class SettingsStore
     /// hand stay.
     /// 4: the game DLLs come from Lyxtem/RiftWing-Server, RiftWing's fork of CoreV2. A saved DLL repository still set
     /// to the old default (PongooDev/CoreV2) follows; one set by hand stays.
+    /// 5: the backend comes from Lyxtem/RiftWing-Backend, RiftWing's fork of Core-Backend (Arena V-Bucks, the
+    /// Spanish admin panel, the Save the World max-out button). A saved backend repository still set to the old
+    /// default (PongooDev/Core-Backend) follows; one set by hand stays.
     /// </summary>
-    public const int CurrentVersion = 4;
+    public const int CurrentVersion = 5;
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -100,6 +103,12 @@ public sealed class SettingsStore
             && string.Equals(dlls.Repository?.Trim(), "PongooDev/CoreV2", StringComparison.OrdinalIgnoreCase))
         {
             dlls.Repository = "Lyxtem/RiftWing-Server";
+        }
+
+        if (from < 5 && settings.Backend is { } backend
+            && string.Equals(backend.Repository?.Trim(), "PongooDev/Core-Backend", StringComparison.OrdinalIgnoreCase))
+        {
+            backend.Repository = "Lyxtem/RiftWing-Backend";
         }
     }
 

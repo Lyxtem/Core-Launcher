@@ -158,7 +158,7 @@ public sealed class BackendSettings
     public BackendSource Source { get; set; } = BackendSource.Managed;
 
     /// <summary>GitHub repository the managed backend is installed from, as owner/name.</summary>
-    public string Repository { get; set; } = "PongooDev/Core-Backend";
+    public string Repository { get; set; } = "Lyxtem/RiftWing-Backend";
 
     /// <summary>The Core-Backend checkout for <see cref="BackendSource.Folder"/>, holding src\main.js and node_modules.</summary>
     public string Folder { get; set; } = "";
