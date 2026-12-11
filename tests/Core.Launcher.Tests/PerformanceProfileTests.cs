@@ -44,4 +44,52 @@ public sealed class PerformanceProfileTests
 
         Assert.Equal(once, PerformanceProfile.Merge(once));
     }
+
+    [Fact]
+    public void The_engine_cvars_are_unique_and_none_touches_view_distance()
+    {
+        var keys = PerformanceProfile.EngineCvars.Select(cvar => cvar.Key).ToList();
+
+        Assert.Equal(keys.Count, keys.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        // The internal layer only removes cosmetic cost: nothing that decides who sees whom.
+        Assert.DoesNotContain("r.ViewDistanceScale", keys);
+        Assert.DoesNotContain("foliage.DensityScale", keys);
+        Assert.Contains("grass.DensityScale", keys);
+        Assert.All(PerformanceProfile.EngineCvars, cvar =>
+            Assert.True(double.TryParse(cvar.Value, System.Globalization.CultureInfo.InvariantCulture, out _)));
+    }
+
+    [Fact]
+    public void The_engine_profile_merges_beside_the_identity_section_and_comes_back_out()
+    {
+        var existing = "[OnlineSubsystemMcp.OnlineIdentityMcp]\r\nRedirectUrl=127.0.0.1:5595\r\n";
+
+        var on = PurchaseFlowConfig.Merge(existing, PerformanceProfile.EngineSection, PerformanceProfile.EngineCvars);
+
+        Assert.Contains("RedirectUrl=127.0.0.1:5595", on);
+        Assert.Contains("[SystemSettings]", on);
+        Assert.Contains("r.BloomQuality=0", on);
+        Assert.Contains("grass.DensityScale=0", on);
+        // Merging again changes nothing.
+        Assert.Equal(on, PurchaseFlowConfig.Merge(on, PerformanceProfile.EngineSection, PerformanceProfile.EngineCvars));
+
+        var off = PurchaseFlowConfig.Merge(on, PerformanceProfile.EngineSection, [],
+            [.. PerformanceProfile.EngineCvars.Select(cvar => cvar.Key)]);
+
+        Assert.Contains("RedirectUrl=127.0.0.1:5595", off);
+        Assert.DoesNotContain("r.BloomQuality", off);
+        Assert.DoesNotContain("grass.DensityScale", off);
+    }
+
+    [Theory]
+    [InlineData("GpuPreference=2;", true)]
+    [InlineData("gpupreference=2;", true)]
+    [InlineData("GpuPreference=1;", false)]
+    [InlineData("GpuPreference=2;AppStatus=0;", false)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void Only_the_gpu_preference_this_launcher_wrote_is_removed(string? stored, bool ours)
+    {
+        Assert.Equal(ours, PerformanceProfile.IsOursToRemove(stored));
+    }
 }

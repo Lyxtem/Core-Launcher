@@ -302,7 +302,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     public static string PerformanceModeHint =>
-        "For laptops and PCs with integrated graphics: before the game starts, RiftWing sets a low graphics profile (everything low, shadows and effects off, 3D resolution at 65%) so Chapter 1 builds run smoothly. Your resolution, keybinds and other settings are kept, and your original settings file is backed up once.";
+        "For laptops and PCs with integrated graphics: before the game starts, RiftWing sets a low graphics profile (everything low, shadows and effects off, 3D resolution at 65%) and an internal engine profile the game menu does not expose (bloom, motion blur, reflections and grass off, simpler distant models, a smaller texture pool), and tells Windows to run the game on the high-performance GPU. Turning it off removes the internal profile and the GPU preference on the next launch. Your resolution, keybinds and other settings are kept, and your original settings file is backed up once.";
 
     /// <summary>Settings → Builds, Discord (CoreV2 #467).</summary>
     public bool DiscordRichPresence

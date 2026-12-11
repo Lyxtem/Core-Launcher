@@ -44,10 +44,17 @@ public sealed class GameLauncher
         _decryptor.Decrypt(executable, start.Build.Name, start.Decrypt);
 
         // RiftWing's performance mode (Settings.PerformanceMode): the low graphics profile goes in before the
-        // client reads its settings. Servers render nothing, so they never get it.
-        if (start.PerformanceMode && !start.Dlls.Contains(DllRole.Server))
+        // client reads its settings, and Windows is pointed at the high-performance GPU for the game exe.
+        // Servers render nothing, so they never get it; with the switch off the GPU preference this launcher
+        // wrote is taken back, so nothing of the internal layer outlives the switch.
+        if (!start.Dlls.Contains(DllRole.Server))
         {
-            PerformanceProfile.Apply(_log);
+            if (start.PerformanceMode)
+            {
+                PerformanceProfile.Apply(_log);
+            }
+
+            PerformanceProfile.ApplyGpuPreference(executable, start.PerformanceMode, _log);
         }
 
         if (start.Dlls.Contains(DllRole.Server))

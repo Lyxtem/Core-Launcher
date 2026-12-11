@@ -667,7 +667,7 @@ public sealed class LauncherHost : IAsyncDisposable
         }
 
         WarnAboutSupport(build, output);
-        WritePurchaseFlow(build, backend);
+        WritePurchaseFlow(build, backend, Settings.PerformanceMode);
 
         // Decryption (when on, for Arxan builds) runs inside Start and its first run takes a few seconds, so launch off the UI
         // thread; the decryptor marshals its progress to the UI through the Changed event.
@@ -813,7 +813,7 @@ public sealed class LauncherHost : IAsyncDisposable
     /// single sign-on at the backend, in NoRedist\DefaultEngine.ini (Core-Backend #248). For a build after 6.00 both
     /// files also go in a pak (<see cref="ConfigPak"/>), as 6.20 and later read no loose .ini (Core-Backend #355).
     /// </summary>
-    private void WritePurchaseFlow(BuildSettings build, BackendEndpoint backend)
+    private void WritePurchaseFlow(BuildSettings build, BackendEndpoint backend, bool performanceMode)
     {
         var path = PurchaseFlowConfig.GameIniPath(build.Path);
         var url = PurchaseFlowConfig.Url(backend);
@@ -846,6 +846,11 @@ public sealed class LauncherHost : IAsyncDisposable
             // The flow's sign-on opens Epic's accounts site, and the Store shows "A PROBLEM OCCURRED".
             Log.Write($"Couldn't write the purchase page's sign-in to {engineIni} ({exception.Message}); the Store's V-Bucks packs may not open");
         }
+
+        // RiftWing's performance mode internal layer (Settings.PerformanceMode): its engine cvars share this
+        // DefaultEngine.ini, written or removed before the pak below is built from the file, so loose and pak
+        // always agree and turning the switch off leaves no cvars behind.
+        PerformanceProfile.ApplyEngineConfig(engineIni, performanceMode, Log);
 
         // From 6.20 at the latest the game reads no loose .ini, so the same text goes in a pak (Core-Backend #355).
         var paks = ServerAssets.PaksFolder(build.Path);
